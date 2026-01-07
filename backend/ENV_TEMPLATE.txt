@@ -1,0 +1,12 @@
+# Copy this file to .env and fill in your values
+
+PORT=3000
+MONGODB_URI=mongodb+srv://farmer123:MfQKrO7F5SvXeFh0@cluster.nsh47bl.mongodb.net/farmerVlogDB?retryWrites=true&w=majority
+JWT_SECRET=your_super_secret_jwt_key_here_change_this_in_production
+NODE_ENV=development
+
+# Instructions:
+# 1. Copy this file and rename it to .env
+# 2. Replace MONGODB_URI with your MongoDB Atlas connection string (already filled)
+# 3. Replace JWT_SECRET with a strong random string (for production)
+# 4. Save the file

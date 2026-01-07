@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - KaIdolVlog</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">🌾 KaIdolVlog</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>Get in Touch</h1>
+      <p>Have questions about farming? Want to collaborate? I'd love to hear from you!</p>
+
+      <div style="max-width: 600px; margin: 2rem auto;">
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+
+        <div id="form-message" style="margin-top: 1rem;"></div>
+      </div>
+
+      <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #ddd;">
+        <h2>Connect on Social Media</h2>
+        <p>For the latest updates and videos, follow me on Facebook!</p>
+        <a href="https://www.facebook.com" target="_blank" class="btn btn-primary">Visit Facebook Page</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 KaIdolVlog. All rights reserved.</p>
+    <p>
+      <a href="https://www.facebook.com" target="_blank">Follow us on Facebook</a>
+    </p>
+  </footer>
+
+  <script src="js/contact.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farming Videos - KaIdolVlog</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">🌾 KaIdolVlog</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>Farming Vlogs</h1>
+      <p>Watch our latest farming videos from our Facebook Page. Learn about vegetables, harvests, and daily farm life!</p>
+      
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-category="">All Videos</button>
+        <button class="filter-btn" data-category="Vegetables">Vegetables</button>
+        <button class="filter-btn" data-category="Harvest">Harvest</button>
+        <button class="filter-btn" data-category="Tips">Tips</button>
+        <button class="filter-btn" data-category="Farm Life">Farm Life</button>
+      </div>
+
+      <div id="videos-container" class="video-grid">
+        <div class="loading">Loading videos...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 KaIdolVlog. All rights reserved.</p>
+    <p>
+      <a href="https://www.facebook.com" target="_blank">Follow us on Facebook</a>
+    </p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/videos.js"></script>
+</body>
+</html>
+

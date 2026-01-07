@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - KaIdolVlog</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../index.html" class="logo"> KaIdolVlog - Admin</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">View Website</a></li>
+        <li><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="admin-container">
+      <div class="admin-header">
+        <h1>Admin Dashboard</h1>
+        <span id="admin-username"></span>
+      </div>
+
+      <!-- Tabs -->
+      <div class="filter-buttons" style="margin-bottom: 2rem;">
+        <button class="filter-btn active" data-tab="videos">Manage Videos</button>
+        <button class="filter-btn" data-tab="blogs">Manage Blogs</button>
+      </div>
+
+      <!-- Videos Tab -->
+      <div id="videos-tab" class="tab-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h2>Videos</h2>
+          <button class="btn btn-primary" onclick="openVideoModal()">Add New Video</button>
+        </div>
+
+        <div id="videos-message"></div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="videos-table-body">
+            <tr><td colspan="4" class="loading">Loading videos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Blogs Tab -->
+      <div id="blogs-tab" class="tab-content" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h2>Blogs</h2>
+          <button class="btn btn-primary" onclick="openBlogModal()">Add New Blog</button>
+        </div>
+
+        <div id="blogs-message"></div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="blogs-table-body">
+            <tr><td colspan="3" class="loading">Loading blogs...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Video Modal -->
+  <div id="video-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; overflow-y: auto;">
+    <div style="max-width: 600px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 10px;">
+      <h2 id="video-modal-title">Add New Video</h2>
+      <form id="video-form">
+        <input type="hidden" id="video-id">
+        <div class="form-group">
+          <label for="video-title">Title</label>
+          <input type="text" id="video-title" required>
+        </div>
+        <div class="form-group">
+          <label for="video-description">Description</label>
+          <textarea id="video-description" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="video-url">Facebook Video URL</label>
+          <input type="url" id="video-url" required placeholder="https://www.facebook.com/yourpage/videos/123456789/">
+          <div style="background: #ffebee; border: 1px solid #f44336; border-radius: 5px; padding: 1rem; margin-top: 0.5rem;">
+            <strong style="color: #c62828;">🚫 CRITICAL: Facebook Reels CANNOT be embedded!</strong><br>
+            <span style="color: #c62828; font-size: 0.9rem;">
+              ❌ <strong>REELS DON'T WORK:</strong> <code>web.facebook.com/reel/...</code>, <code>facebook.com/reel/...</code><br>
+              ❌ <strong>SHARE LINKS DON'T WORK:</strong> <code>facebook.com/share/...</code><br>
+              ✅ <strong>ONLY THESE WORK:</strong> <code>https://www.facebook.com/YOUR_PAGE/videos/VIDEO_ID/</code><br>
+              ✅ <strong>OR:</strong> <code>https://www.facebook.com/watch/?v=VIDEO_ID</code><br><br>
+              <strong style="color: #d32f2f;">⚠️ If you use a Reel URL, visitors must click to watch on Facebook (video won't play on your site)</strong>
+            </span>
+          </div>
+          <small style="color: #666; font-size: 0.9rem; display: block; margin-top: 1rem;">
+            <strong> Step-by-step guide to get the correct URL:</strong><br><br>
+            <strong> On Mobile Phone (Android/iPhone):</strong><br>
+            <strong>Method 1 - Using Mobile Browser:</strong><br>
+            1. Open <strong>Chrome</strong> or <strong>Safari</strong> on your phone<br>
+            2. Go to <code>m.facebook.com</code> or <code>www.facebook.com</code><br>
+            3. Navigate to your Facebook Page<br>
+            4. Find and <strong>tap the video</strong> you want to embed<br>
+            5. Tap the <strong>address bar</strong> at the top of the browser<br>
+            6. <strong>Copy the URL</strong> - it should look like:<br>
+            &nbsp;&nbsp;&nbsp;<code>https://www.facebook.com/YOUR_PAGE/videos/123456789/</code><br>
+            7. Paste that URL here<br><br>
+            <strong>Method 2 - From Facebook App:</strong><br>
+            1. Open the <strong>Facebook app</strong> on your phone<br>
+            2. Go to your Facebook Page<br>
+            3. Find the video and <strong>tap on it</strong><br>
+            4. Tap the <strong>three dots (⋯)</strong> menu<br>
+            5. Select <strong>"Copy link"</strong> or <strong>"Copy video URL"</strong><br>
+            6. <strong> Check the copied link:</strong> If it starts with <code>facebook.com/share/</code>, it's wrong!<br>
+            7. If you got a share link, try: Tap three dots → <strong>"Open in browser"</strong> → Copy URL from browser<br>
+            8. Paste the correct URL here<br><br>
+            <strong> On Desktop/Computer:</strong><br>
+            1. Go to your <strong>Facebook Page</strong> on desktop<br>
+            2. Click on the video to open it<br>
+            3. Copy the URL from the <strong>browser address bar</strong><br>
+            4. Paste it here<br><br>
+            <strong> Correct URL Format:</strong><br>
+            • <code>https://www.facebook.com/PAGE_NAME/videos/VIDEO_ID/</code><br>
+            • <code>https://www.facebook.com/watch/?v=VIDEO_ID</code><br><br>
+            <strong> Wrong URL Format (Won't Work):</strong><br>
+            • <code>https://www.facebook.com/share/r/...</code> (share link)<br>
+            • <code>https://www.facebook.com/share/v/...</code> (share link)<br>
+            • <code>fb.watch/...</code> (short link - may not work)<br><br>
+            <strong>Requirements:</strong><br>
+            • Video must be <strong>PUBLIC</strong> (not private)<br>
+            • Video must be from a <strong>Facebook PAGE</strong> (not personal profile)
+          </small>
+        </div>
+        <div class="form-group">
+          <label for="video-category">Category</label>
+          <select id="video-category" required>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Harvest">Harvest</option>
+            <option value="Tips">Tips</option>
+            <option value="Farm Life">Farm Life</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" class="btn btn-secondary" onclick="closeVideoModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Blog Modal -->
+  <div id="blog-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; overflow-y: auto;">
+    <div style="max-width: 600px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 10px;">
+      <h2 id="blog-modal-title">Add New Blog</h2>
+      <form id="blog-form">
+        <input type="hidden" id="blog-id">
+        <div class="form-group">
+          <label for="blog-title">Title</label>
+          <input type="text" id="blog-title" required>
+        </div>
+        <div class="form-group">
+          <label for="blog-content">Content</label>
+          <textarea id="blog-content" style="min-height: 200px;" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="blog-image">Blog Image (optional)</label>
+          <div style="margin-bottom: 0.5rem;">
+            <input type="file" id="blog-image-file" accept="image/*" style="margin-bottom: 0.5rem;" onchange="handleImageUpload(this)">
+            <small style="color: #666; font-size: 0.85rem; display: block;">Or enter image URL:</small>
+            <input type="url" id="blog-image" placeholder="Enter image URL (optional)" style="margin-top: 0.5rem;" onchange="previewBlogImage(this.value)">
+          </div>
+          <small style="color: #666; font-size: 0.9rem; display: block; margin-top: 0.5rem;">
+            📷 <strong>Upload image from your computer</strong> (JPG, PNG, GIF, WebP - Max 5MB)<br>
+            Or enter an image URL below if you prefer to use an online image
+          </small>
+          <div id="blog-image-preview" style="margin-top: 1rem; display: none;">
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 0.5rem;">Image Preview:</p>
+            <img id="blog-preview-img" src="" alt="Preview" style="max-width: 100%; max-height: 200px; border-radius: 5px; border: 2px solid #ddd;">
+            <button type="button" onclick="clearBlogImage()" class="btn btn-small" style="margin-top: 0.5rem; background: #d32f2f; color: white;">Remove Image</button>
+          </div>
+          <div id="blog-upload-progress" style="display: none; margin-top: 0.5rem;">
+            <p style="color: var(--primary-green); font-size: 0.9rem;">⏳ Uploading image...</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" class="btn btn-secondary" onclick="closeBlogModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 KaIdolVlog. All rights reserved.</p>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>
+
